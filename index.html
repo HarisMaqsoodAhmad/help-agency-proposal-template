@@ -1,0 +1,1073 @@
+``
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help. Agency - Website Proposal</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Poppins:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, Roboto, Helvetica, sans-serif;
+      background-color: #ffffff;
+      color: #2d2d2d;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 100vh;
+      background: linear-gradient(90deg, #146AAE 0%, #031836 100%);
+      box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.2);
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-content {
+      padding: 1.5rem;
+    }
+
+    .sidebar-logo {
+      width: 100%;
+      max-width: 270px;
+      margin-bottom: 3rem;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 0.7rem 1.875rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 300;
+      transition: background-color 0.2s ease;
+    }
+
+    .sidebar-nav a:first-child {
+      background-color: rgba(255, 255, 255, 0.2);
+      font-weight: 700;
+    }
+
+    .sidebar-nav a:not(:first-child):hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 50;
+      background: linear-gradient(90deg, #146AAE 0%, #031836 100%);
+      color: white;
+      border: none;
+      padding: 0.5rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Main Content */
+    main {
+      margin-left: 300px;
+    }
+
+    /* Sidebar Overlay for Mobile */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 30;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(90deg, #146AAE 0%, #031836 100%);
+      height: 431px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .hero-image {
+      flex-shrink: 0;
+    }
+
+    .hero-image img {
+      width: 234px;
+      height: 368px;
+      object-fit: cover;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 623px;
+      color: white;
+    }
+
+    .hero-text h1 {
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-text h1 .highlight {
+      display: block;
+      font-size: 50px;
+      line-height: 65px;
+      font-weight: 700;
+      color: #2196F3;
+    }
+
+    .hero-text h1 .main {
+      display: block;
+      font-size: 64px;
+      line-height: 65px;
+      font-weight: 900;
+    }
+
+    .hero-text p {
+      font-size: 1.125rem;
+      line-height: 30px;
+    }
+
+    /* Client Logo Section */
+    .logo-section {
+      background-color: white;
+      padding: 5rem 1rem;
+    }
+
+    .logo-placeholder {
+      width: 400px;
+      height: 125px;
+      border: 2px solid #e0e0e0;
+      border-radius: 0.375rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 4rem;
+    }
+
+    .logo-placeholder-content {
+      text-align: center;
+    }
+
+    .logo-placeholder-icon {
+      width: 64px;
+      height: 64px;
+      background-color: #e0e0e0;
+      border-radius: 0.375rem;
+      margin: 0 auto 0.5rem;
+    }
+
+    .logo-placeholder-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #666;
+    }
+
+    /* Introduction Section */
+    .intro-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .intro-section p {
+      font-size: 1.125rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .intro-section p strong {
+      font-weight: 700;
+    }
+
+    .intro-section p em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    /* Signature Section */
+    .signature-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 75px;
+      padding: 3rem 0;
+      flex-wrap: wrap;
+    }
+
+    .signature-image {
+      flex-shrink: 0;
+    }
+
+    .signature-image img {
+      width: 241px;
+      height: 241px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .signature-text {
+      flex: 0 1 auto;
+    }
+
+    .signature-text p:first-child {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: #2d2d2d;
+    }
+
+    .signature-text img {
+      width: 309px;
+      height: 121px;
+      margin-bottom: 1rem;
+    }
+
+    .signature-text p:last-child {
+      font-size: 1rem;
+      text-align: right;
+      color: #2d2d2d;
+    }
+
+    .signature-text p:last-child strong {
+      font-weight: 700;
+    }
+
+    /* Roadmap Section */
+    .roadmap {
+      background: linear-gradient(90deg, #146AAE 0%, #031836 100%);
+      color: white;
+      padding: 5rem 1rem;
+    }
+
+    .roadmap .container {
+      max-width: 800px;
+    }
+
+    .roadmap h2 {
+      font-size: 52px;
+      line-height: 61.36px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.944px;
+      margin-bottom: 4rem;
+    }
+
+    .roadmap-steps {
+      font-family: 'Poppins', sans-serif;
+      space-y: 3rem;
+    }
+
+    .roadmap-step {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .roadmap-step svg {
+      width: 35px;
+      height: 35px;
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+    }
+
+    .roadmap-step h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .roadmap-step p {
+      font-size: 20px;
+      line-height: 40px;
+      font-weight: 400;
+    }
+
+    /* Investment Section */
+    .investment-section {
+      background-color: white;
+      padding: 5rem 1rem;
+    }
+
+    .investment-table {
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid #E3E6ED;
+      border-radius: 0.375rem;
+      overflow: hidden;
+    }
+
+    .table-header {
+      background: linear-gradient(90deg, #146AAE 0%, #031836 100%);
+      padding: 1.25rem 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .table-header p {
+      color: white;
+      margin: 0;
+    }
+
+    .table-header p:first-child {
+      font-size: 21px;
+      font-weight: 300;
+    }
+
+    .table-header p:last-child {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .investment-header {
+      background-color: #E3E6ED;
+      padding: 0.5rem 1rem;
+    }
+
+    .investment-header p {
+      color: #181C25;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .table-item {
+      padding: 1.5rem;
+      border-top: 0.8px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .table-item:first-of-type {
+      border-top: none;
+    }
+
+    .table-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .table-item-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #181C25;
+      margin-bottom: 0.25rem;
+    }
+
+    .table-item-desc {
+      font-size: 16px;
+      font-weight: 300;
+      color: #494C54;
+    }
+
+    .table-item-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #181C25;
+    }
+
+    /* Sign Section */
+    .sign-section {
+      background-color: white;
+      padding: 5rem 1rem;
+    }
+
+    .sign-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .sign-left h2 {
+      font-size: 34px;
+      line-height: 47px;
+      font-weight: 700;
+      letter-spacing: -0.672px;
+      margin-bottom: 1.5rem;
+      color: #2d2d2d;
+    }
+
+    .sign-left p {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #2d2d2d;
+    }
+
+    .sign-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .sign-step {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #2d2d2d;
+    }
+
+    .sign-step strong {
+      font-weight: 700;
+    }
+
+    .sign-step-light {
+      font-weight: 300;
+    }
+
+    /* Sign Form */
+    .sign-form {
+      border: 1px solid #BDBDBD;
+      border-radius: 0.375rem;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    .form-notice {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #494C54;
+      margin-bottom: 3rem;
+    }
+
+    .form-notice a {
+      color: #2196F3;
+      text-decoration: underline;
+    }
+
+    .form-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      border-bottom: 1px solid #E3E6ED;
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .form-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      border-bottom: 2.4px solid #181C25;
+      padding-bottom: 0.5rem;
+      font-size: 14px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: #181C25;
+    }
+
+    .form-tab svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .form-group {
+      margin-bottom: 2rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 19px;
+      font-weight: 700;
+      color: #494C54;
+      margin-bottom: 1rem;
+    }
+
+    .form-input {
+      width: 100%;
+      max-width: 443px;
+      height: 53px;
+      border: 1px solid #E1E8ED;
+      border-radius: 0.375rem;
+      background-color: rgba(239, 239, 239, 0.3);
+      padding: 0 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #2196F3;
+    }
+
+    .submit-btn {
+      background: linear-gradient(90deg, #146AAE 0%, #031836 100%);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border: none;
+      border-radius: 0.375rem;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Testimonial Section */
+    .testimonial-section {
+      background-color: #F5F5F5;
+      padding: 5rem 1rem;
+      text-align: center;
+    }
+
+    .testimonial-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .testimonial-text {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: #2d2d2d;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: #2d2d2d;
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    .pagination-dots {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+
+    .dot.active {
+      background-color: #2196F3;
+    }
+
+    .dot.inactive {
+      background-color: #D9D9D9;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      main {
+        margin-left: 0;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero {
+        height: auto;
+        padding: 2rem 0;
+      }
+
+      .hero .container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h1 .highlight {
+        font-size: 36px;
+        line-height: 48px;
+      }
+
+      .hero-text h1 .main {
+        font-size: 48px;
+        line-height: 52px;
+      }
+
+      .hero-text p {
+        font-size: 1rem;
+      }
+
+      .signature-section {
+        gap: 2rem;
+        padding: 2rem 0;
+      }
+
+      .signature-image img {
+        width: 180px;
+        height: 180px;
+      }
+
+      .sign-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 14px;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        top: 0.5rem;
+        left: 0.5rem;
+      }
+
+      .logo-section {
+        padding: 2rem 1rem;
+      }
+
+      .logo-placeholder {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto 2rem;
+      }
+
+      .intro-section {
+        max-width: 100%;
+      }
+
+      .intro-section p {
+        font-size: 1rem;
+      }
+
+      .hero-image img {
+        width: 100%;
+        max-width: 234px;
+        height: auto;
+      }
+
+      .hero-text h1 .highlight {
+        font-size: 28px;
+        line-height: 36px;
+      }
+
+      .hero-text h1 .main {
+        font-size: 36px;
+        line-height: 42px;
+      }
+
+      .hero-text p {
+        font-size: 0.95rem;
+      }
+
+      .roadmap h2 {
+        font-size: 32px;
+        line-height: 40px;
+      }
+
+      .roadmap-step {
+        gap: 0.75rem;
+      }
+
+      .roadmap-step h3 {
+        font-size: 18px;
+      }
+
+      .roadmap-step p {
+        font-size: 16px;
+        line-height: 28px;
+      }
+
+      .signature-section {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .signature-image img {
+        width: 150px;
+        height: 150px;
+      }
+
+      .signature-text img {
+        width: 250px;
+        height: 95px;
+      }
+
+      .sign-form {
+        padding: 1.5rem;
+      }
+
+      .form-input {
+        max-width: 100%;
+      }
+
+      .table-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .sign-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sign-left h2 {
+        font-size: 24px;
+        line-height: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+      <div class="sidebar-logo">
+        <img src="https://api.builder.io/api/v1/image/assets/TEMP/60d2771ccb1e294dee64439201a34ce970cbaa63?width=634"
+          alt="Help. Agency">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#proposal">Proposal</a>
+        <a href="#finalize">Finalize Agreement</a>
+        <a href="#roadmap">Project Roadmap</a>
+        <a href="#terms">Terms and Conditions</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Mobile menu button -->
+  <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="proposal">
+      <div class="container">
+        <div class="hero-image">
+          <img src="https://api.builder.io/api/v1/image/assets/TEMP/dad61beba24109bef571414aa3a7f93f3145cf56?width=468"
+            alt="Happy dog">
+        </div>
+        <div class="hero-text">
+          <h1>
+            <span class="highlight">Amazing Website builds.</span>
+            <span class="main">Zero stress.</span>
+          </h1>
+          <p>We design, build, & launch clean, client-ready websites without missed deadlines, messy hand offs, or
+            back-and-forth headaches. You stay in the spotlight. We handle the heavy lifting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Logo Section -->
+    <section class="logo-section">
+      <div class="logo-placeholder">
+        <div class="logo-placeholder-content">
+          <div class="logo-placeholder-icon"></div>
+          <div class="logo-placeholder-text">CLIENT LOGO<br>HERE</div>
+        </div>
+      </div>
+
+      <!-- Introduction -->
+      <div class="intro-section">
+        <p><strong>Dear {{first_name}}<br>Thank you for your guidance on the project - the team is excited to get
+            started.</strong></p>
+        <p>Based on your details for design & development the overall budget is {{Price}}. The scope of the proposal is
+          for up to {{Template Page Count}} pages. Inner same template pages do not count against pages but are limited
+          to {{Total Page Count}} pages.</p>
+        <p><em>As always, please get in touch if you have any further questions about this.</em></p>
+        <p>I'm here for any questions or concerns you have. I am happy to help and assist in anything from questions to
+          sales help. Do not hesitate to get in touch</p>
+
+        <!-- Signature Section -->
+        <div class="signature-section">
+          <div class="signature-image">
+            <img
+              src="https://api.builder.io/api/v1/image/assets/TEMP/5cd32400bc036e75010e370cd5ec411f6816f7d6?width=482"
+              alt="Team member">
+          </div>
+          <div class="signature-text">
+            <p>Sincerely,</p>
+            <img
+              src="https://api.builder.io/api/v1/image/assets/TEMP/f914513565b0e2cadca289ac7cd6d3bf58daef4f?width=618"
+              alt="Signature">
+            <p><strong>John B.</strong> Co-Founder</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="roadmap" id="roadmap">
+      <div class="container">
+        <h2>Here's What We've Got Planned</h2>
+        <div class="roadmap-steps">
+          <div class="roadmap-step">
+            <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M33.9998 4.66675L17.4998 21.1667L10.1665 13.8334" stroke="#2196F3" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M33.89 15.6667C33.9637 16.275 34.0005 16.8872 34 17.5C34 20.7634 33.0323 23.9535 31.2193 26.6669C29.4062 29.3803 26.8293 31.4952 23.8143 32.744C20.7993 33.9929 17.4817 34.3196 14.281 33.683C11.0803 33.0463 8.14031 31.4748 5.83274 29.1673C3.52518 26.8597 1.95371 23.9197 1.31705 20.719C0.680394 17.5183 1.00715 14.2007 2.25599 11.1857C3.50484 8.17074 5.61969 5.59379 8.3331 3.78075C11.0465 1.96771 14.2366 1 17.5 1C20.0549 1.02384 22.5678 1.65208 24.8333 2.83333"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <h3>1. Set Up</h3>
+              <p>We take care of all internal logistics so your project starts organized and on track.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M33.9998 4.66675L17.4998 21.1667L10.1665 13.8334" stroke="#2196F3" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M33.89 15.6667C33.9637 16.275 34.0005 16.8872 34 17.5C34 20.7634 33.0323 23.9535 31.2193 26.6669C29.4062 29.3803 26.8293 31.4952 23.8143 32.744C20.7993 33.9929 17.4817 34.3196 14.281 33.683C11.0803 33.0463 8.14031 31.4748 5.83274 29.1673C3.52518 26.8597 1.95371 23.9197 1.31705 20.719C0.680394 17.5183 1.00715 14.2007 2.25599 11.1857C3.50484 8.17074 5.61969 5.59379 8.3331 3.78075C11.0465 1.96771 14.2366 1 17.5 1C20.0549 1.02384 22.5678 1.65208 24.8333 2.83333"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <h3>2. Mockup + Approval</h3>
+              <p>We present full mock-ups for homepage (inner pages follow)<br>Final sign-off before dev begins</p>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M33.9998 4.66675L17.4998 21.1667L10.1665 13.8334" stroke="#2196F3" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M33.89 15.6667C33.9637 16.275 34.0005 16.8872 34 17.5C34 20.7634 33.0323 23.9535 31.2193 26.6669C29.4062 29.3803 26.8293 31.4952 23.8143 32.744C20.7993 33.9929 17.4817 34.3196 14.281 33.683C11.0803 33.0463 8.14031 31.4748 5.83274 29.1673C3.52518 26.8597 1.95371 23.9197 1.31705 20.719C0.680394 17.5183 1.00715 14.2007 2.25599 11.1857C3.50484 8.17074 5.61969 5.59379 8.3331 3.78075C11.0465 1.96771 14.2366 1 17.5 1C20.0549 1.02384 22.5678 1.65208 24.8333 2.83333"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <h3>3. Dev Begins</h3>
+              <p>We spin up a staging site & start building. You'll get: Progress updates, Access to the staging link &
+                Weekly check-ins</p>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M33.9998 4.66675L17.4998 21.1667L10.1665 13.8334" stroke="#2196F3" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M33.89 15.6667C33.9637 16.275 34.0005 16.8872 34 17.5C34 20.7634 33.0323 23.9535 31.2193 26.6669C29.4062 29.3803 26.8293 31.4952 23.8143 32.744C20.7993 33.9929 17.4817 34.3196 14.281 33.683C11.0803 33.0463 8.14031 31.4748 5.83274 29.1673C3.52518 26.8597 1.95371 23.9197 1.31705 20.719C0.680394 17.5183 1.00715 14.2007 2.25599 11.1857C3.50484 8.17074 5.61969 5.59379 8.3331 3.78075C11.0465 1.96771 14.2366 1 17.5 1C20.0549 1.02384 22.5678 1.65208 24.8333 2.83333"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <h3>4. Review & Revisions</h3>
+              <p>We send over a first round for your review. We handle mobile responsiveness, and speed optimization as
+                part of every build.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M33.9998 4.66675L17.4998 21.1667L10.1665 13.8334" stroke="#2196F3" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M33.89 15.6667C33.9637 16.275 34.0005 16.8872 34 17.5C34 20.7634 33.0323 23.9535 31.2193 26.6669C29.4062 29.3803 26.8293 31.4952 23.8143 32.744C20.7993 33.9929 17.4817 34.3196 14.281 33.683C11.0803 33.0463 8.14031 31.4748 5.83274 29.1673C3.52518 26.8597 1.95371 23.9197 1.31705 20.719C0.680394 17.5183 1.00715 14.2007 2.25599 11.1857C3.50484 8.17074 5.61969 5.59379 8.3331 3.78075C11.0465 1.96771 14.2366 1 17.5 1C20.0549 1.02384 22.5678 1.65208 24.8333 2.83333"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <h3>5. Launch or Handoff</h3>
+              <p>You give the green light — and we will launch your site</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section class="investment-section">
+      <div class="investment-table">
+        <div class="table-header">
+          <p>{{Project Name}}</p>
+          <p>Total: $1,2500</p>
+        </div>
+        <div class="investment-header">
+          <p>Investment</p>
+        </div>
+        <div class="table-item">
+          <div class="table-item-header">
+            <div>
+              <div class="table-item-name">Design & Development of up to 8 Pages</div>
+              <div class="table-item-desc">Sub Text Goes Here</div>
+            </div>
+            <div class="table-item-price">$1,200</div>
+          </div>
+        </div>
+        <div class="table-item">
+          <div class="table-item-header">
+            <div>
+              <div class="table-item-name">Extra Item</div>
+              <div class="table-item-desc">Sub Text Goes Here</div>
+            </div>
+            <div class="table-item-price">$50</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign Section -->
+    <section class="sign-section" id="finalize">
+      <div class="sign-content">
+        <div class="sign-grid">
+          <div class="sign-left">
+            <h2>Sign Below</h2>
+            <p>Here's how we kick things off — no chaos, no confusion:</p>
+          </div>
+          <div class="sign-steps">
+            <div class="sign-step">
+              <strong>Step 1 -</strong>
+              <span class="sign-step-light"> Simply type your name in the box below and click "Sign Proposal".</span>
+            </div>
+            <div class="sign-step">
+              <strong>Step 2 -</strong>
+              <span class="sign-step-light"> We'll wrap it up with a deposit invoice and get you on the build
+                calendar.</span>
+            </div>
+            <div class="sign-step">
+              <strong>Step 3 -</strong>
+              <span class="sign-step-light"> We will set up the project, and we are off to the races.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sign Form -->
+        <div class="sign-form">
+          <p class="form-notice">
+            I, {{Client Name}} am ready to go!. I've read the
+            <a href="#terms">terms</a>
+            and I agree with them — and my typed name below counts as my digital signature to seal the deal.
+          </p>
+
+          <!-- Tab Navigation -->
+          <div class="form-tabs">
+            <div class="form-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Sign by Typing</span>
+            </div>
+          </div>
+
+          <!-- Form Fields -->
+          <div class="form-group">
+            <label class="form-label">To accept and sign, type your name below</label>
+            <input type="text" class="form-input" placeholder="">
+          </div>
+
+          <button class="submit-btn">Accept & Sign</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section">
+      <div class="testimonial-content">
+        <p class="testimonial-text">
+          I have been working with Carlos for over all 10 years now and I have nothing but good things to say. They are
+          always there for us, dependable and available which can be rare in this industry.
+        </p>
+        <p class="testimonial-author">
+          Ned Barret<br>
+          FOUNDER & CEO of Grey Matter Direct
+        </p>
+        <div class="pagination-dots">
+          <div class="dot active"></div>
+          <div class="dot inactive"></div>
+          <div class="dot inactive"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    // Toggle sidebar on mobile
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    });
+
+    // Close sidebar when clicking overlay
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+
+    // Close sidebar when clicking a link
+    document.querySelectorAll('.sidebar-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
